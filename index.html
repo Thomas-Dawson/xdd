@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#015293">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Credencial demo">
+  <title>Credencial</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v5c3 3 9 3 12 0v-5M22 9v8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 15h5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 16v4M7 22h10"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H4a2 2 0 0 1-2-2v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/><path d="M18 11h1"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3V5ZM9 2v17M15 5v17"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2zM5 5h3v3H5zM16 5h3v3h-3zM5 16h3v3H5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7a3 3 0 0 0-2 5l-1 5h6l-1-5a3 3 0 0 0-2-5Z"/></symbol>
+    <symbol id="i-addcal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M12 14v6M9 17h6"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 14v7M9 7v14M14 3v18M19 11v10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M4 10v11h16V10M9 21v-7h6v7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM15 2v5h4M9 11h7M9 15h7M9 19h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 17-.7 4 4-.7L20 7.6 16.4 4 4 17ZM14.5 6l3.6 3.5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="navrow">
+        <button id="backButton" class="back-button" type="button" aria-label="Volver al inicio"><svg><use href="#i-back"/></svg><span>Atrás</span></button>
+        <h1 id="pageTitle">Mi UDD - Santiago</h1>
+        <button id="profileButton" class="profile-button" type="button" aria-label="Abrir perfil"><svg><use href="#i-user"/></svg><span class="notification">1</span></button>
+        <button id="menuButton" class="icon-button" type="button" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </header>
+
+    <main id="homeScreen" class="screen home-screen">
+      <section class="home-hero">
+        <div class="welcome"><div class="avatar avatar-small" data-avatar><svg><use href="#i-user"/></svg></div><div><strong>Hola, <span id="welcomeName">NOMBRE</span></strong><span>Alumno Vigente</span></div></div>
+        <button id="homeQrButton" class="home-qr" type="button"><strong>Código QR</strong><svg><use href="#i-down"/></svg></button>
+      </section>
+      <section class="rate-section"><h2>¿Te gusta la nueva App?</h2><p>¡Califícanos en App Store o Google Play!</p><button class="solid-button placeholder-action" type="button">Calificar la App</button></section>
+      <section class="services"><div class="section-heading"><h2>Servicios</h2><button id="allServices" type="button">Ver todo <svg><use href="#i-chevron"/></svg></button></div><div class="service-grid">
+        <button class="service-card" data-action="credential" type="button"><svg class="green"><use href="#i-user"/></svg><span>Credencial</span></button>
+        <button class="service-card placeholder-action" type="button"><svg><use href="#i-grad"/></svg><span>Mi UDD</span></button>
+        <button class="service-card placeholder-action" type="button"><svg><use href="#i-calendar"/></svg><span>Horario</span></button>
+        <button class="service-card placeholder-action" type="button"><svg class="orange"><use href="#i-trophy"/></svg><span>Reservas<br>Deportivas</span></button>
+        <button class="service-card placeholder-action" type="button"><svg><use href="#i-print"/></svg><span>COPLAN</span></button>
+        <button class="service-card placeholder-action" type="button"><svg class="gold"><use href="#i-map"/></svg><span>Mapa</span></button>
+        <button class="service-card placeholder-action" type="button"><svg class="gold"><use href="#i-calendar"/></svg><span>Actividades VIVE</span></button>
+        <button class="service-card" data-action="editor" type="button"><svg class="wine"><use href="#i-qr"/></svg><span>Lector QR</span></button>
+        <button class="service-card placeholder-action" type="button"><svg class="orange"><use href="#i-lock"/></svg><span>Smart Locker</span></button>
+        <button class="service-card placeholder-action" type="button"><svg class="orange"><use href="#i-addcal"/></svg><span>Reservas</span></button>
+      </div></section>
+    </main>
+
+    <main id="credentialScreen" class="screen credential-screen" hidden>
+      <div class="credential-inner">
+        <div class="brand"><img id="brandLogo" class="brand-logo" alt="Logo de la credencial"></div>
+        <!-- <div class="watermark" aria-hidden="true">DEMOSTRACIÓN</div> -->
+        <div class="credential-details">
+          <div class="avatar avatar-large" data-avatar><svg><use href="#i-user"/></svg></div>
+          <h2 id="cardName">NOMBRE NOMBRE2 APELLIDO APELLIDO2</h2>
+          <p id="cardRut" class="card-rut">00.000.000-0</p>
+          <div class="card-rule"></div>
+          <p class="student-status">Estudiante VIGENTE</p>
+          <p class="career">Carrera: <span id="cardCareer">INGENIERÍA CIVIL EN INFORMÁTICA E INNOVACIÓN TECNOLÓGICA</span></p>
+          <div class="code-actions"><button id="barcodeButton" type="button" aria-label="Ver código de barras de muestra"><svg><use href="#i-bars"/></svg></button><button id="qrButton" type="button" aria-label="Ver código QR de muestra"><svg><use href="#i-grid"/></svg></button></div>
+          <!-- <p class="demo-label">CREDENCIAL</p> -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-backdrop" data-close="drawer"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+      <div class="drawer-top"><div class="drawer-search"><svg><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Buscar Mi UDD - Santiago" aria-label="Buscar en el menú"></div></div>
+      <div class="drawer-list"><p class="drawer-label">MIS FAVORITOS</p>
+        <button data-action="placeholder" type="button"><svg><use href="#i-grid"/></svg><span>Agregar favoritos</span></button>
+        <button data-action="home" type="button"><svg><use href="#i-home"/></svg><span>Inicio</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-doc"/></svg><span>Servicios</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-calendar"/></svg><span>Mi Horario</span></button>
+        <button data-action="credential" type="button"><svg><use href="#i-user"/></svg><span>Credencial</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-grid"/></svg><span>Canvas</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-grad"/></svg><span>Mi UDD</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-calendar"/></svg><span>Reservas</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-map"/></svg><span>Mapa (beta)</span></button>
+        <button data-action="placeholder" type="button"><svg><use href="#i-print"/></svg><span>COPLAN</span></button>
+        <button data-action="editor" type="button"><svg><use href="#i-qr"/></svg><span>Lector QR</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileMenu" class="profile-menu" hidden><div class="profile-backdrop" data-close="profile"></div><div class="profile-panel" role="dialog" aria-modal="true" aria-label="Perfil"><button class="profile-row placeholder-action" type="button"><svg><use href="#i-grid"/></svg><span>My favorites</span></button><button class="profile-row" data-action="editor" type="button"><svg><use href="#i-user"/></svg><span>Editar datos de demostración</span></button><button class="profile-row placeholder-action" type="button"><svg><use href="#i-doc"/></svg><span>Mensajes</span></button><button class="profile-row placeholder-action" type="button"><svg><use href="#i-map"/></svg><span>Mi ubicación: Santiago</span></button><button class="profile-row placeholder-action" type="button"><svg><use href="#i-edit"/></svg><span>Configuración</span></button></div></div>
+
+  <div id="modal" class="modal" hidden><div class="modal-backdrop" data-close="modal"></div><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><h2 id="modalTitle"></h2><button id="modalClose" class="close-button" type="button" aria-label="Cerrar"><svg><use href="#i-close"/></svg></button></div><div id="modalBody" class="modal-body"></div></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
